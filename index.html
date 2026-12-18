@@ -61,11 +61,29 @@ footer strong{color:#555b70}
 @media(max-width:620px){.brand b{font-size:14px;letter-spacing:.7px}.logo{width:37px;height:37px}.clock strong{font-size:19px}.topinner{gap:8px}.clock small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Compact tab navigation */
+.app-tabs{display:flex;gap:7px;overflow-x:auto;padding:6px;background:#e9eaf2;border-radius:14px;margin:0 0 18px;position:sticky;top:78px;z-index:7;scrollbar-width:none}
+.app-tabs::-webkit-scrollbar{display:none}
+.app-tab{flex:1;min-width:max-content;border:0;border-radius:10px;padding:10px 14px;background:transparent;color:#73798d;font-weight:800;font-size:12px}
+.app-tab.active{background:#fff;color:var(--purple);box-shadow:0 2px 9px #1d25400d}
+.tab-panel[hidden]{display:none!important}
+.tab-panel{animation:tabIn .16s ease}
+@keyframes tabIn{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.check-row .tiny{flex-shrink:0}
+@media(max-width:620px){.app-tabs{top:68px;margin-bottom:13px}.app-tab{padding:10px 12px;font-size:11px}.timeline{height:480px}}
 </style></head>
 <body>
 <div class="topbar"><div class="topinner"><div class="brand"><div class="logo">◷</div><div><b>TIME IS UR MONEY</b><small>Plan today. Prepare tomorrow.</small></div></div><div class="clock"><strong id="clock">--:--:--</strong><small id="dateNow">Loading…</small></div></div></div>
 <main>
  <div class="intro"><div><div class="eyebrow">Your personal planner</div><h1 id="greeting">Make today count.</h1><p>Small actions, done consistently, create progress.</p></div><div class="day-switch"><button id="todayBtn" class="active">Today</button><button id="tomorrowBtn">Tomorrow</button></div></div>
+ <nav class="app-tabs" aria-label="Planner sections">
+  <button class="app-tab active" type="button" data-tab-target="overview">☷ Overview</button>
+  <button class="app-tab" type="button" data-tab-target="routines">▦ Routines</button>
+  <button class="app-tab" type="button" data-tab-target="journal">✎ Journal</button>
+  <button class="app-tab" type="button" data-tab-target="worldclock">◷ World clock</button>
+ </nav>
+ <section class="tab-panel" data-tab-panel="overview">
  <section class="stats">
   <div class="stat"><div class="stat-top">Planned tasks <span class="stat-icon">☷</span></div><strong id="statTasks">0</strong><em>Tasks on your schedule</em></div>
   <div class="stat"><div class="stat-top">Completed <span class="stat-icon">✓</span></div><strong id="statDone">0</strong><em id="completionText">0% completed</em></div>
@@ -84,16 +102,22 @@ footer strong{color:#555b70}
      <div class="btn-row"><button class="btn btn-primary" id="saveTask" type="submit">＋ Add task</button><button class="btn btn-plain" id="cancelEdit" type="button" hidden>Cancel</button></div>
     </form><div class="divider"></div><div class="panel-head"><h2>Task checklist</h2><span class="muted" id="taskCount">0 tasks</span></div><div id="taskList"></div>
    </section>
+  </aside>
+ </div>
+ </section>
+ <section class="tab-panel" data-tab-panel="routines" hidden>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
    <section class="panel"><div class="panel-head"><h2>Saved timetables</h2><span class="muted">Reuse a routine</span></div><p class="section-note">Save this day's schedule as a template, then restore it whenever you need it.</p>
-    <div class="field"><label for="templateName">TEMPLATE NAME</label><input id="templateName" maxlength="35" value="Science Students" placeholder="Science Students"></div>
+    <div class="field"><label for="templateName">TEMPLATE NAME</label><input id="templateName" maxlength="35" value="Science Students" placeholder="e.g. Saturday routine"></div>
     <button class="btn btn-soft" id="saveTemplate" style="width:100%;margin-top:8px">＋ Save current timetable</button>
     <div id="templates" style="margin-top:12px"></div>
    </section>
    <section class="panel"><div class="panel-head"><h2>Restore points</h2><span class="muted">Recent backups</span></div><p class="section-note">A backup is created automatically before a saved timetable replaces a day's plan.</p><div id="backups"></div></section>
-  </aside>
- </div>
+  </div>
+ </section>
+ <section class="tab-panel" data-tab-panel="journal" hidden>
+ <div class="extra-grid" style="margin-top:0">
 
- <div class="extra-grid">
   <section class="panel">
    <div class="calendar-head"><div><div class="eyebrow">Look back</div><div class="month-title" id="calendarMonth">Month Year</div></div><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><button id="thisMonth">Today</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
    <div class="calendar-grid" id="calendarGrid"></div>
@@ -103,6 +127,10 @@ footer strong{color:#555b70}
    <textarea class="journal-area" id="journalText" maxlength="5000" placeholder="Write what you did, what you learned, what went well, and what you want to improve..."></textarea>
    <div class="journal-footer"><span class="muted" id="journalStatus">Your notes are saved on this device.</span><button class="btn btn-primary" id="saveJournal">Save this day</button></div>
   </section>
+ </div>
+ </section>
+ <section class="tab-panel" data-tab-panel="worldclock" hidden>
+ <div class="extra-grid" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
   <section class="panel">
    <div class="panel-head"><h2>World clock</h2><span class="muted">Live date & time</span></div>
    <p class="section-note">Compare the current day, date and time in different time zones. The date can be one day ahead or behind yours.</p>
@@ -111,9 +139,12 @@ footer strong{color:#555b70}
    <p class="muted" style="margin:12px 0 0">Times update automatically using your browser's time-zone database.</p>
   </section>
  </div>
+ </section>
 </main><footer>Saved on this device and browser · Your timetable stays private to this browser.<br><span style="display:inline-block;margin-top:7px;color:#777d91">Created by <strong>Bijesh Bhattarai</strong> · <a href="mailto:bijeshbhattarai5@gmail.com" style="color:#6659e8;text-decoration:none">bijeshbhattarai5@gmail.com</a></span></footer><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id),KEY='dayline-plans-v1',EXTRA='dayline-library-v2';
+function activateTab(name){document.querySelectorAll('[data-tab-panel]').forEach(p=>p.hidden=p.dataset.tabPanel!==name);document.querySelectorAll('[data-tab-target]').forEach(b=>{let active=b.dataset.tabTarget===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelector('.app-tabs').addEventListener('click',e=>{let b=e.target.closest('[data-tab-target]');if(b)activateTab(b.dataset.tabTarget)});
 let selected='today',editing=null,toastTimer;
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 let plans=read(KEY,{today:[],tomorrow:[]});plans.today??=[];plans.tomorrow??=[];
@@ -149,7 +180,7 @@ function render(){
  for(let h=0;h<24;h++){let r=document.createElement('div');r.className='hour';r.innerHTML=`<div class="hour-label">${String(h).padStart(2,'0')}:00</div><div class="track" data-hour="${h}"></div>`;tl.append(r)}
  for(const t of list){let start=mins(t.start),end=mins(t.end),block=document.createElement('div');block.className='task-block'+(t.done?' done':'');block.style.top=(start%60/60*59+4)+'px';block.style.height=Math.max(37,(end-start)/60*59-7)+'px';block.innerHTML=`<div style="min-width:0"><div class="task-name">${escapeHTML(t.name)}</div><div class="task-meta">${t.start}–${t.end}${t.note?' · '+escapeHTML(t.note):''}</div></div><div class="block-actions"><button class="tiny" data-toggle="${t.id}" title="Complete">${t.done?'↶':'✓'}</button><button class="tiny" data-edit="${t.id}" title="Edit">✎</button></div>`;tl.querySelector(`[data-hour="${Math.floor(start/60)}"]`).append(block)}
  if(selected==='today'){let n=new Date(),m=n.getHours()*60+n.getMinutes(),line=document.createElement('div');line.className='now-line';line.style.top=(Math.floor(m/60)*59+m%60/60*59)+'px';line.innerHTML='<i class="now-dot"></i>';tl.append(line)}
- $('taskList').innerHTML=list.length?list.map(t=>`<div class="check-row"><input type="checkbox" data-toggle="${t.id}" ${t.done?'checked':''} aria-label="Complete task"><div class="task-info ${t.done?'finished':''}"><strong>${escapeHTML(t.name)}</strong><small>${t.start}–${t.end}</small></div><button class="delete" data-delete="${t.id}" title="Delete">×</button></div>`).join(''):'<div class="empty">Nothing planned yet. Add your first task above.</div>';
+ $('taskList').innerHTML=list.length?list.map(t=>`<div class="check-row"><input type="checkbox" data-toggle="${t.id}" ${t.done?'checked':''} aria-label="Complete task"><div class="task-info ${t.done?'finished':''}"><strong>${escapeHTML(t.name)}</strong><small>${t.start}–${t.end}${t.note?' · '+escapeHTML(t.note):''}</small></div><button class="tiny" data-edit="${t.id}" title="Edit task" aria-label="Edit ${escapeHTML(t.name)}">✎</button><button class="delete" data-delete="${t.id}" title="Delete task" aria-label="Delete ${escapeHTML(t.name)}">×</button></div>`).join(''):'<div class="empty">Nothing planned yet. Add your first task above.</div>';
  renderLibrary();
 }
 function resetForm(){$('taskForm').reset();$('startTime').value='16:00';$('endTime').value='17:00';editing=null;$('formHeading').textContent='Add a task';$('saveTask').textContent='＋ Add task';$('cancelEdit').hidden=true}
