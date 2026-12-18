@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIME IS UR MONEY — Daily Planner</title>
+<meta name="description" content="A personal daily planner with a 24-hour timetable, calendar journal, saved routines and world clocks.">
+<meta name="theme-color" content="#6659e8">
+<style>
+:root{--bg:#f4f5fa;--surface:#fff;--ink:#20243a;--muted:#858ba0;--line:#e8eaf2;--purple:#6659e8;--purple-soft:#f0eeff;--green:#15966b;--green-soft:#e9f7f0;--orange:#d88735;--shadow:0 12px 35px #2930520b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.topbar{background:#fff;border-bottom:1px solid var(--line)}.topinner{max-width:1180px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#776cf2,#5144d2);display:grid;place-items:center;color:#fff;font-size:20px;font-weight:900;box-shadow:0 6px 14px #6659e844}.brand b{font-size:19px;letter-spacing:-.6px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:-2px}
+.clock{text-align:right}.clock strong{font-size:23px;letter-spacing:1px;font-variant-numeric:tabular-nums}.clock small{display:block;color:var(--muted);font-size:11px}
+main{max-width:1180px;margin:auto;padding:28px 24px 48px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:16px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--purple);text-transform:uppercase}.intro h1{font-size:29px;letter-spacing:-1.1px;margin:4px 0}.intro p{margin:0;color:var(--muted)}
+.day-switch{display:flex;padding:4px;background:#e9eaf2;border-radius:13px;gap:3px}.day-switch button{border:0;padding:9px 16px;border-radius:10px;background:transparent;color:#777d91;font-weight:700}.day-switch button.active{background:#fff;color:var(--purple);box-shadow:0 2px 8px #1d25400d}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:650}.stat-icon{width:27px;height:27px;border-radius:9px;background:var(--purple-soft);color:var(--purple);display:grid;place-items:center;font-size:14px}.stat strong{display:block;font-size:23px;margin-top:5px;letter-spacing:-.5px}.stat em{font-style:normal;color:var(--muted);font-size:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.85fr);gap:18px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:11px}.date-label{color:var(--muted);font-size:11px;margin:-7px 0 13px}
+.timeline{height:590px;overflow:auto;padding-right:5px;position:relative}.hour{display:grid;grid-template-columns:49px 1fr;min-height:59px}.hour-label{font-size:10px;color:#9a9fb0;transform:translateY(-7px);font-variant-numeric:tabular-nums}.track{border-top:1px solid var(--line);position:relative;min-width:0}.task-block{position:absolute;left:7px;right:7px;top:4px;min-height:39px;border-left:3px solid var(--purple);border-radius:9px;background:var(--purple-soft);padding:5px 8px;display:flex;justify-content:space-between;gap:7px;z-index:2;overflow:hidden}.task-block.done{background:var(--green-soft);border-color:var(--green);opacity:.72}.task-block.done .task-name{text-decoration:line-through}.task-name{font-size:11px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}.task-meta{font-size:9px;color:#777b91}.block-actions{display:flex;gap:3px;flex-shrink:0}.tiny{border:0;border-radius:6px;background:#ffffffb8;color:#5d6175;padding:2px 5px;font-size:10px}.now-line{position:absolute;left:49px;right:0;height:2px;background:#e35c6b;z-index:4;pointer-events:none}.now-dot{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#e35c6b}
+.right-col{display:grid;gap:15px}.form-grid{display:grid;gap:11px}.field{display:grid;gap:5px}.field label{font-size:10px;font-weight:800;letter-spacing:.5px;color:#656b80}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe2eb;border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6659e81a}.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hint{font-size:10px;color:var(--muted);margin-top:-5px}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:750}.btn-primary{background:var(--purple);color:white}.btn-primary:hover{filter:brightness(.96)}.btn-soft{background:var(--purple-soft);color:var(--purple)}.btn-plain{background:#f3f4f8;color:#555b70}.btn-danger{background:#fff0f0;color:#c14e5a}.btn-row{display:flex;gap:8px;flex-wrap:wrap}.btn-row .btn{flex:1}
+.checklist{margin-top:15px}.check-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line)}.check-row input{accent-color:var(--purple)}.check-row .task-info{flex:1;min-width:0}.check-row strong{display:block;font-size:11px;overflow-wrap:anywhere}.check-row small{font-size:10px;color:var(--muted)}.check-row .task-info.finished strong{text-decoration:line-through;color:#a2a6b3}.delete{border:0;background:transparent;color:#a3a7b4;font-size:17px}.delete:hover{color:#d34e5c}
+.saved-card{border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:9px}.saved-card:first-child{margin-top:0}.saved-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.saved-top strong{font-size:12px}.saved-card p{font-size:10px;color:var(--muted);margin:3px 0 9px}.saved-actions{display:flex;gap:6px}.saved-actions button{font-size:10px;padding:6px 8px}.empty{padding:19px 10px;text-align:center;color:var(--muted);font-size:11px;background:#fafaff;border-radius:10px}
+.section-note{font-size:10px;color:var(--muted);margin:0 0 10px}.divider{height:1px;background:var(--line);margin:14px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#24283c;color:#fff;padding:10px 15px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#a0a4b1;font-size:10px;padding:22px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.right-col .panel:first-child{grid-row:span 2}}
+@media(max-width:620px){.topinner{padding:14px 16px}.clock strong{font-size:19px}main{padding:22px 13px 35px}.intro{align-items:start;flex-direction:column}.intro h1{font-size:25px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:11px}.right-col{grid-template-columns:1fr}.right-col .panel:first-child{grid-row:auto}.panel{padding:15px}.timeline{height:530px}}
+
+/* Calendar, journal and world clocks */
+.extra-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;margin-top:18px;align-items:start}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.month-title{font-size:15px;font-weight:800}.month-nav{display:flex;gap:6px}.month-nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;color:var(--ink)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:5px 0}.calendar-day{border:1px solid transparent;background:#fafaff;border-radius:10px;min-height:54px;padding:7px 5px;text-align:left;color:var(--ink);position:relative}.calendar-day:hover{border-color:#c9c4ff}.calendar-day.outside{opacity:.35}.calendar-day.selected{background:var(--purple-soft);border-color:var(--purple);color:var(--purple);font-weight:800}.calendar-day.today:after{content:'';position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--green)}.calendar-day.has-note:before{content:'';position:absolute;right:7px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.journal-date{font-size:12px;font-weight:800;margin:0 0 9px}.journal-area{width:100%;min-height:170px;resize:vertical;border:1px solid #dfe2eb;border-radius:11px;padding:11px;background:#fff;color:var(--ink);font:inherit;outline:none}.journal-area:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6659e81a}.journal-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}.zone-list{display:grid;gap:9px}.zone-card{border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}.zone-card strong{display:block;font-size:12px}.zone-card small{display:block;color:var(--muted);font-size:10px}.zone-time{text-align:right;font-size:17px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}.zone-time small{font-size:10px;font-weight:500}.zone-controls{display:flex;gap:7px;margin:10px 0}.zone-controls select{min-width:0;flex:1;border:1px solid #dfe2eb;border-radius:9px;padding:9px;background:#fff;color:var(--ink)}.zone-remove{border:0;background:#f3f4f8;border-radius:7px;padding:4px 7px;color:#777}
+@media(max-width:850px){.extra-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.calendar-day{min-height:44px;padding:5px 3px;font-size:11px}.calendar-grid{gap:3px}.zone-time{font-size:15px}}
+
+/* Final visual polish */
+:root{--shadow:0 14px 38px rgba(36,39,75,.065)}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:radial-gradient(ellipse at 12% 0%,#eeedff 0,transparent 34%),linear-gradient(180deg,#f7f7fc 0%,#f3f5fa 100%);min-height:100vh}
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:8;box-shadow:0 3px 18px rgba(35,38,75,.035)}
+.logo{font-size:23px;background:linear-gradient(145deg,#8075ff,#5144d2);box-shadow:0 8px 18px #6659e833}
+.brand b{font-size:17px;font-weight:900;letter-spacing:1.05px;text-transform:uppercase}
+.clock strong{font-size:24px;color:#5144d2}
+.intro{padding:8px 0 3px}
+.intro h1{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-1.35px}
+.panel,.stat{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.panel:hover,.stat:hover{box-shadow:0 17px 42px rgba(36,39,75,.085);border-color:#e0def8}
+.panel-head h2{letter-spacing:-.2px}
+.btn,.month-nav button,.day-switch button,.tiny,.zone-remove{transition:filter .15s ease,transform .15s ease,background .15s ease}
+.btn:hover,.month-nav button:hover,.tiny:hover,.zone-remove:hover{filter:brightness(.97);transform:translateY(-1px)}
+.btn-primary{box-shadow:0 5px 12px #6659e82b}
+.field input:hover,.field textarea:hover,.field select:hover,.journal-area:hover{border-color:#c9c6e9}
+:focus-visible{outline:3px solid #8d85ff!important;outline-offset:2px}
+.calendar-day{transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.calendar-day:hover{transform:translateY(-1px);background:#f2f0ff}
+.calendar-day.selected{box-shadow:0 3px 9px #6659e81c}
+.task-block{box-shadow:0 3px 9px rgba(70,61,160,.07)}
+footer{line-height:1.8;padding-bottom:30px}
+footer strong{color:#555b70}
+@media(max-width:620px){.brand b{font-size:14px;letter-spacing:.7px}.logo{width:37px;height:37px}.clock strong{font-size:19px}.topinner{gap:8px}.clock small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style></head>
+<body>
+<div class="topbar"><div class="topinner"><div class="brand"><div class="logo">◷</div><div><b>TIME IS UR MONEY</b><small>Plan today. Prepare tomorrow.</small></div></div><div class="clock"><strong id="clock">--:--:--</strong><small id="dateNow">Loading…</small></div></div></div>
+<main>
+ <div class="intro"><div><div class="eyebrow">Your personal planner</div><h1 id="greeting">Make today count.</h1><p>Small actions, done consistently, create progress.</p></div><div class="day-switch"><button id="todayBtn" class="active">Today</button><button id="tomorrowBtn">Tomorrow</button></div></div>
+ <section class="stats">
+  <div class="stat"><div class="stat-top">Planned tasks <span class="stat-icon">☷</span></div><strong id="statTasks">0</strong><em>Tasks on your schedule</em></div>
+  <div class="stat"><div class="stat-top">Completed <span class="stat-icon">✓</span></div><strong id="statDone">0</strong><em id="completionText">0% completed</em></div>
+  <div class="stat"><div class="stat-top">Time planned <span class="stat-icon">◷</span></div><strong id="statHours">0h</strong><em>Based on task durations</em></div>
+  <div class="stat"><div class="stat-top">Free time <span class="stat-icon">＋</span></div><strong id="statFree">24h</strong><em>Unscheduled time in the day</em></div>
+ </section>
+ <div class="grid">
+  <section class="panel"><div class="panel-head"><h2>Daily timeline</h2><span class="muted">00:00 — 24:00</span></div><div class="date-label" id="selectedDate"></div><div class="timeline" id="timeline"></div></section>
+  <aside class="right-col">
+   <section class="panel"><div class="panel-head"><h2 id="formHeading">Add a task</h2><span class="muted">24-hour clock</span></div>
+    <form class="form-grid" id="taskForm">
+     <div class="field"><label for="taskName">TASK NAME</label><input id="taskName" maxlength="70" placeholder="e.g. Revise chemistry" required></div>
+     <div class="time-grid"><div class="field"><label for="startTime">START</label><input id="startTime" type="time" value="16:00" required></div><div class="field"><label for="endTime">END</label><input id="endTime" type="time" value="17:00" required></div></div>
+     <div class="hint">End time must be later than start time. Tasks cannot cross midnight.</div>
+     <div class="field"><label for="taskNote">NOTE (OPTIONAL)</label><textarea id="taskNote" rows="2" maxlength="140" placeholder="What should be finished?"></textarea></div>
+     <div class="btn-row"><button class="btn btn-primary" id="saveTask" type="submit">＋ Add task</button><button class="btn btn-plain" id="cancelEdit" type="button" hidden>Cancel</button></div>
+    </form><div class="divider"></div><div class="panel-head"><h2>Task checklist</h2><span class="muted" id="taskCount">0 tasks</span></div><div id="taskList"></div>
+   </section>
+   <section class="panel"><div class="panel-head"><h2>Saved timetables</h2><span class="muted">Reuse a routine</span></div><p class="section-note">Save this day's schedule as a template, then restore it whenever you need it.</p>
+    <div class="field"><label for="templateName">TEMPLATE NAME</label><input id="templateName" maxlength="35" value="Science Students" placeholder="Science Students"></div>
+    <button class="btn btn-soft" id="saveTemplate" style="width:100%;margin-top:8px">＋ Save current timetable</button>
+    <div id="templates" style="margin-top:12px"></div>
+   </section>
+   <section class="panel"><div class="panel-head"><h2>Restore points</h2><span class="muted">Recent backups</span></div><p class="section-note">A backup is created automatically before a saved timetable replaces a day's plan.</p><div id="backups"></div></section>
+  </aside>
+ </div>
+
+ <div class="extra-grid">
+  <section class="panel">
+   <div class="calendar-head"><div><div class="eyebrow">Look back</div><div class="month-title" id="calendarMonth">Month Year</div></div><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><button id="thisMonth">Today</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+   <div class="calendar-grid" id="calendarGrid"></div>
+   <div class="divider"></div>
+   <div class="panel-head"><h2>Daily journal</h2><span class="muted">What did you do?</span></div>
+   <p class="journal-date" id="journalDate"></p>
+   <textarea class="journal-area" id="journalText" maxlength="5000" placeholder="Write what you did, what you learned, what went well, and what you want to improve..."></textarea>
+   <div class="journal-footer"><span class="muted" id="journalStatus">Your notes are saved on this device.</span><button class="btn btn-primary" id="saveJournal">Save this day</button></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h2>World clock</h2><span class="muted">Live date & time</span></div>
+   <p class="section-note">Compare the current day, date and time in different time zones. The date can be one day ahead or behind yours.</p>
+   <div class="zone-controls"><select id="zoneSelect" aria-label="Choose a time zone"><option value="Asia/Kathmandu">Kathmandu</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Kuwait">Kuwait City</option><option value="Asia/Kolkata">New Delhi</option><option value="Europe/London">London</option><option value="Europe/Paris">Paris</option><option value="America/New_York">New York</option><option value="America/Los_Angeles">Los Angeles</option><option value="Asia/Tokyo">Tokyo</option><option value="Australia/Sydney">Sydney</option><option value="Asia/Singapore">Singapore</option></select><button class="btn btn-soft" id="addZone">＋ Add</button></div>
+   <div class="zone-list" id="zoneList"></div>
+   <p class="muted" style="margin:12px 0 0">Times update automatically using your browser's time-zone database.</p>
+  </section>
+ </div>
+</main><footer>Saved on this device and browser · Your timetable stays private to this browser.<br><span style="display:inline-block;margin-top:7px;color:#777d91">Created by <strong>Bijesh Bhattarai</strong> · <a href="mailto:bijeshbhattarai5@gmail.com" style="color:#6659e8;text-decoration:none">bijeshbhattarai5@gmail.com</a></span></footer><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),KEY='dayline-plans-v1',EXTRA='dayline-library-v2';
+let selected='today',editing=null,toastTimer;
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+let plans=read(KEY,{today:[],tomorrow:[]});plans.today??=[];plans.tomorrow??=[];
+let library=read(EXTRA,{templates:[],backups:[],journals:{},zones:['Asia/Kathmandu','Asia/Dubai','Asia/Kuwait']});library.templates??=[];library.backups??=[];library.journals??={};library.zones??=['Asia/Kathmandu','Asia/Dubai','Asia/Kuwait'];
+// Built-in Science Students routine: added once as a reusable template without replacing today's or tomorrow's plans.
+const scienceRoutine=[
+ {name:'Wake up and prepare',start:'05:15',end:'05:45',note:'Get ready for the day.'},
+ {name:'School',start:'06:00',end:'12:05',note:'Classes at school.'},
+ {name:'Lunch and rest',start:'12:05',end:'13:30',note:'Eat lunch and recharge.'},
+ {name:'Class 11 study',start:'13:30',end:'15:00',note:'Focused study session.'},
+ {name:'Break',start:'15:00',end:'15:30',note:'Take a short break.'},
+ {name:'Skill development',start:'15:30',end:'16:30',note:'Practice a useful skill.'},
+ {name:'Exercise / outdoor time',start:'16:30',end:'17:30',note:'Move, exercise or spend time outdoors.'},
+ {name:'Homework and revision',start:'17:30',end:'19:00',note:'Complete homework and revise lessons.'},
+ {name:'Dinner and family',start:'19:00',end:'20:00',note:'Dinner and family time.'},
+ {name:'Relaxation and preparation',start:'20:00',end:'21:00',note:'Relax and prepare for tomorrow.'},
+ {name:'Sleep (bedtime)',start:'21:30',end:'23:59',note:'Bedtime is 9:30 PM; sleep continues overnight.'}
+].map((t,i)=>({...t,id:`science-default-${i+1}`,done:false}));
+if(!library.templates.some(t=>t.id==='science-students-default-v1'||t.name==='Science Students')){library.templates.unshift({id:'science-students-default-v1',name:'Science Students',created:new Date().toISOString(),tasks:scienceRoutine});}
+function persist(){localStorage.setItem(KEY,JSON.stringify(plans));localStorage.setItem(EXTRA,JSON.stringify(library))}
+function mins(t){let [h,m]=t.split(':').map(Number);return h*60+m}
+function hours(t){return (mins(t.end)-mins(t.start))/60}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dayDate(day){let d=new Date();if(day==='tomorrow')d.setDate(d.getDate()+1);return d}
+function dateText(d){return d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function snapshot(day,reason){if(!plans[day].length)return;library.backups.unshift({id:crypto.randomUUID?.()||String(Date.now()),day,reason,created:new Date().toISOString(),tasks:JSON.parse(JSON.stringify(plans[day]))});library.backups=library.backups.slice(0,12)}
+function render(){
+ const list=[...plans[selected]].sort((a,b)=>a.start.localeCompare(b.start)),sum=list.reduce((n,t)=>n+hours(t),0),done=list.filter(t=>t.done).length;
+ $('selectedDate').textContent=dateText(dayDate(selected));$('statTasks').textContent=list.length;$('statDone').textContent=done;$('completionText').textContent=(list.length?Math.round(done/list.length*100):0)+'% completed';$('statHours').textContent=(Number.isInteger(sum)?sum:sum.toFixed(1))+'h';$('statFree').textContent=(24-sum).toFixed(sum%1?1:0)+'h';$('taskCount').textContent=list.length+' tasks';
+ $('todayBtn').classList.toggle('active',selected==='today');$('tomorrowBtn').classList.toggle('active',selected==='tomorrow');
+ const tl=$('timeline');tl.innerHTML='';
+ for(let h=0;h<24;h++){let r=document.createElement('div');r.className='hour';r.innerHTML=`<div class="hour-label">${String(h).padStart(2,'0')}:00</div><div class="track" data-hour="${h}"></div>`;tl.append(r)}
+ for(const t of list){let start=mins(t.start),end=mins(t.end),block=document.createElement('div');block.className='task-block'+(t.done?' done':'');block.style.top=(start%60/60*59+4)+'px';block.style.height=Math.max(37,(end-start)/60*59-7)+'px';block.innerHTML=`<div style="min-width:0"><div class="task-name">${escapeHTML(t.name)}</div><div class="task-meta">${t.start}–${t.end}${t.note?' · '+escapeHTML(t.note):''}</div></div><div class="block-actions"><button class="tiny" data-toggle="${t.id}" title="Complete">${t.done?'↶':'✓'}</button><button class="tiny" data-edit="${t.id}" title="Edit">✎</button></div>`;tl.querySelector(`[data-hour="${Math.floor(start/60)}"]`).append(block)}
+ if(selected==='today'){let n=new Date(),m=n.getHours()*60+n.getMinutes(),line=document.createElement('div');line.className='now-line';line.style.top=(Math.floor(m/60)*59+m%60/60*59)+'px';line.innerHTML='<i class="now-dot"></i>';tl.append(line)}
+ $('taskList').innerHTML=list.length?list.map(t=>`<div class="check-row"><input type="checkbox" data-toggle="${t.id}" ${t.done?'checked':''} aria-label="Complete task"><div class="task-info ${t.done?'finished':''}"><strong>${escapeHTML(t.name)}</strong><small>${t.start}–${t.end}</small></div><button class="delete" data-delete="${t.id}" title="Delete">×</button></div>`).join(''):'<div class="empty">Nothing planned yet. Add your first task above.</div>';
+ renderLibrary();
+}
+function resetForm(){$('taskForm').reset();$('startTime').value='16:00';$('endTime').value='17:00';editing=null;$('formHeading').textContent='Add a task';$('saveTask').textContent='＋ Add task';$('cancelEdit').hidden=true}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();let name=$('taskName').value.trim(),start=$('startTime').value,end=$('endTime').value,note=$('taskNote').value.trim();if(!name||!start||!end)return;if(mins(end)<=mins(start)){notify('End time must be later than start time.');return}
+ if(editing){let t=plans[selected].find(x=>x.id===editing);if(t)Object.assign(t,{name,start,end,note})}else plans[selected].push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,start,end,note,done:false});
+ persist();resetForm();render();notify('Task saved.')});
+$('cancelEdit').onclick=resetForm;
+function action(e){let t=e.target.closest('[data-toggle]');if(t){let x=plans[selected].find(x=>x.id===t.dataset.toggle);if(x){x.done=!x.done;persist();render()}return}
+ let edit=e.target.closest('[data-edit]');if(edit){let x=plans[selected].find(x=>x.id===edit.dataset.edit);if(!x)return;editing=x.id;$('taskName').value=x.name;$('startTime').value=x.start;$('endTime').value=x.end;$('taskNote').value=x.note||'';$('formHeading').textContent='Edit task';$('saveTask').textContent='Save changes';$('cancelEdit').hidden=false;$('taskName').focus();return}
+ let del=e.target.closest('[data-delete]');if(del){plans[selected]=plans[selected].filter(x=>x.id!==del.dataset.delete);persist();render();notify('Task deleted.')}}
+$('timeline').addEventListener('click',action);$('taskList').addEventListener('click',action);$('taskList').addEventListener('change',e=>{if(e.target.matches('[data-toggle]'))action(e)});
+function switchDay(day){selected=day;resetForm();render()}
+$('todayBtn').onclick=()=>switchDay('today');$('tomorrowBtn').onclick=()=>switchDay('tomorrow');
+$('saveTemplate').onclick=()=>{let name=$('templateName').value.trim();if(!name){notify('Give this timetable a name first.');$('templateName').focus();return}if(!plans[selected].length){notify('Add at least one task before saving.');return}
+ library.templates.unshift({id:Date.now().toString(36),name,created:new Date().toISOString(),tasks:JSON.parse(JSON.stringify(plans[selected]))});library.templates=library.templates.slice(0,30);$('templateName').value='';persist();renderLibrary();notify('Timetable saved for reuse.')};
+function renderLibrary(){
+ $('templates').innerHTML=library.templates.length?library.templates.map(t=>`<div class="saved-card"><div class="saved-top"><strong>${escapeHTML(t.name)}</strong><span class="muted">${t.tasks.length} tasks</span></div><p>Saved ${new Date(t.created).toLocaleDateString()}</p><div class="saved-actions"><button class="btn btn-soft" data-apply="${t.id}">Restore to ${selected}</button><button class="btn btn-plain" data-remove-template="${t.id}">Delete</button></div></div>`).join(''):'<div class="empty">Your saved routines will appear here.</div>';
+ $('backups').innerHTML=library.backups.length?library.backups.slice(0,5).map(b=>`<div class="saved-card"><div class="saved-top"><strong>${b.day==='today'?'Today':'Tomorrow'} · ${escapeHTML(b.reason)}</strong></div><p>${new Date(b.created).toLocaleString()} · ${b.tasks.length} tasks</p><div class="saved-actions"><button class="btn btn-soft" data-restore-backup="${b.id}">Restore backup</button></div></div>`).join(''):'<div class="empty">No restore points yet. One is made before a template replaces your schedule.</div>';
+}
+$('templates').addEventListener('click',e=>{let a=e.target.closest('[data-apply]'),d=e.target.closest('[data-remove-template]');if(a){let t=library.templates.find(x=>x.id===a.dataset.apply);if(!t)return;if(!confirm(`Replace ${selected}'s timetable with "${t.name}"? A backup of the current schedule will be created first.`))return;snapshot(selected,'Before template restore');plans[selected]=JSON.parse(JSON.stringify(t.tasks)).map(x=>({...x,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}));persist();render();notify('Timetable restored.')}else if(d){library.templates=library.templates.filter(x=>x.id!==d.dataset.removeTemplate);persist();renderLibrary();notify('Saved timetable deleted.')}});
+$('backups').addEventListener('click',e=>{let b=e.target.closest('[data-restore-backup]');if(!b)return;let item=library.backups.find(x=>x.id===b.dataset.restoreBackup);if(!item)return;if(!confirm(`Restore this backup to ${item.day}? The current schedule will be backed up first.`))return;snapshot(item.day,'Before backup restore');plans[item.day]=JSON.parse(JSON.stringify(item.tasks));persist();render();notify('Backup restored.')});
+function tick(){let n=new Date();$('clock').textContent=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});$('dateNow').textContent=dateText(n);let h=n.getHours();$('greeting').textContent=h<12?'Good morning. Make today count.':h<17?'Good afternoon. Keep moving forward.':'Good evening. Prepare for tomorrow.';if(selected==='today')render()}
+
+// Calendar and daily journal use local calendar dates, stored independently from the timetable.
+let calendarCursor=new Date();calendarCursor.setDate(1);let journalDateKey=localDateKey(new Date());
+function localDateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fromDateKey(key){let [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d)}
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();$('calendarMonth').textContent=calendarCursor.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),todayKey=localDateKey(new Date());let out=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="weekday">${x}</div>`).join('');
+ for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=localDateKey(d),cls='calendar-day';if(d.getMonth()!==m)cls+=' outside';if(key===todayKey)cls+=' today';if(key===journalDateKey)cls+=' selected';if(library.journals[key]?.trim())cls+=' has-note';out+=`<button class="${cls}" data-date="${key}" aria-label="${dateText(d)}">${d.getDate()}</button>`}
+ $('calendarGrid').innerHTML=out;loadJournal();
+}
+function loadJournal(){let d=fromDateKey(journalDateKey);$('journalDate').textContent=dateText(d);$('journalText').value=library.journals[journalDateKey]||'';$('journalStatus').textContent=library.journals[journalDateKey]?'Saved note for this day.':'No note saved for this day yet.'}
+$('calendarGrid').addEventListener('click',e=>{let b=e.target.closest('[data-date]');if(!b)return;journalDateKey=b.dataset.date;let d=fromDateKey(journalDateKey);calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);renderCalendar()});
+$('prevMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()};$('thisMonth').onclick=()=>{let n=new Date();calendarCursor=new Date(n.getFullYear(),n.getMonth(),1);journalDateKey=localDateKey(n);renderCalendar()};
+$('saveJournal').onclick=()=>{let value=$('journalText').value.trim();if(value)library.journals[journalDateKey]=value;else delete library.journals[journalDateKey];persist();renderCalendar();$('journalStatus').textContent=value?'Saved successfully.':'This day’s note is empty.';notify('Journal entry saved.')};
+const zoneNames={'Asia/Kathmandu':'Kathmandu','Asia/Dubai':'Dubai','Asia/Kuwait':'Kuwait City','Asia/Kolkata':'New Delhi','Europe/London':'London','Europe/Paris':'Paris','America/New_York':'New York','America/Los_Angeles':'Los Angeles','Asia/Tokyo':'Tokyo','Australia/Sydney':'Sydney','Asia/Singapore':'Singapore'};
+function renderZones(){let now=new Date();$('zoneList').innerHTML=library.zones.map(z=>{let name=zoneNames[z]||z.split('/').pop().replaceAll('_',' '),time=new Intl.DateTimeFormat(undefined,{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now),date=new Intl.DateTimeFormat(undefined,{timeZone:z,weekday:'long',year:'numeric',month:'short',day:'numeric'}).format(now);return `<div class="zone-card"><div><strong>${escapeHTML(name)}</strong><small>${escapeHTML(z)}</small></div><div class="zone-time">${time}<small>${date}</small></div><button class="zone-remove" data-zone-remove="${escapeHTML(z)}" title="Remove ${escapeHTML(name)}">×</button></div>`}).join('')||'<div class="empty">Add a time zone to compare.</div>'}
+$('addZone').onclick=()=>{let z=$('zoneSelect').value;if(library.zones.includes(z)){notify('That time zone is already shown.');return}library.zones.push(z);persist();renderZones()};$('zoneList').addEventListener('click',e=>{let b=e.target.closest('[data-zone-remove]');if(!b)return;library.zones=library.zones.filter(z=>z!==b.dataset.zoneRemove);persist();renderZones()});
+
+render();renderCalendar();renderZones();tick();setInterval(()=>{tick();renderZones()},1000);
+</script></body></html>
